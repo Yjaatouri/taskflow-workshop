@@ -18,13 +18,9 @@ final class Database
             $this->connection = new PDO(
                 'mysql:host=localhost;dbname=taskflow;charset=utf8mb4',
                 'root',
-                '',
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false,
-                ]
-            );
+                'Yahya2025@',
+                );
+            $connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             throw new PDOException('Database connection failed: ' . $e->getMessage());
         }
